@@ -1,0 +1,1011 @@
+{
+  "name": "Sai-Dosa",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b989ca7d-ba42-411a-aeee-feff3d856c54",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -864,
+        96
+      ],
+      "id": "abd09c9e-2f5f-41de-a2e9-f47467799397",
+      "name": "Webhook",
+      "webhookId": "b989ca7d-ba42-411a-aeee-feff3d856c54"
+    },
+    {
+      "parameters": {
+        "from": "+14155238886",
+        "to": "={{ $json.body.WaId }}",
+        "toWhatsapp": true,
+        "message": "=🌟 *Welcome to Sai-Dosa South Indian Restaurant!* 🌟\nHi {{ $json.body.ProfileName }}, humne aapka message pakad liya hai! 🚀  \n📝 **OUR TOP MENU:**\n🍛 *Masala Dosa* - ₹80\n🧀 *Paneer Cheese Dosa* - ₹120\n⚪ *Soft Idli (2 Pcs)* - ₹50\n🍘 *Medhu Vada* - ₹60\n🥤 *Filter Coffee* - ₹30\nOrder karne ke liye item ka naam likhein!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        -1808,
+        128
+      ],
+      "id": "cf5aa452-f825-4f2c-871f-79c6f540ba00",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "os6g7obHCqGYwW9W",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E",
+          "mode": "list",
+          "cachedResultName": "Sai-Dosa Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Webhook').item.json.body.ProfileName }}",
+            "Phone Number": "={{ $('Webhook').item.json.body.WaId }}",
+            "Message/Inquiry": "={{ $('Webhook').item.json.body.Body }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message/Inquiry",
+              "displayName": "Message/Inquiry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1648,
+        128
+      ],
+      "id": "68e039d9-c14a-4ee4-a332-978b6f5e5b48",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YWZTLiagFCnFttpn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "76536cfc-b3de-4b02-ad03-6733cb926454",
+              "leftValue": "={{ $json.body.Body }}",
+              "rightValue": "menu",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1968,
+        240
+      ],
+      "id": "943ccf19-88b8-4b82-bbdc-d7d8cb27b3ce",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "from": "+14155238886",
+        "to": "={{ $json.body.WaId }}",
+        "toWhatsapp": true,
+        "message": "=Namaste! Menu dekhne ke liye kripya 'MENU' type karein.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        -1776,
+        352
+      ],
+      "id": "dd6db455-21d3-4c3a-861e-3ac3b526e081",
+      "name": "Send an SMS/MMS/WhatsApp message1",
+      "credentials": {
+        "twilioApi": {
+          "id": "os6g7obHCqGYwW9W",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.text }}",
+                    "rightValue": "=0",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "103f0e65-d3f2-4b5d-8eb1-e743aff56b1a"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "390e6ba5-a14e-4288-b358-d1dcdb3d8cb9",
+                    "leftValue": "={{ $json.text }}",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a598a46b-4287-45b0-8624-dd0d24059e07",
+                    "leftValue": "={{ $json.text }}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "750006a8-4fe3-48bc-919d-75acadb561fb",
+                    "leftValue": "={{ $json.text }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        -224
+      ],
+      "id": "134e14c7-503c-40ed-b430-8ab44d99cecf",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E",
+          "mode": "list",
+          "cachedResultName": "Sai-Dosa Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1303619402,
+          "mode": "list",
+          "cachedResultName": "Sheet3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit#gid=1303619402"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "combineFilters": "OR",
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        -512
+      ],
+      "id": "1e8473a6-88cd-4c5c-a2ff-244fe476e51e",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YWZTLiagFCnFttpn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "={{ $('Webhook').item.json.body.To }}",
+        "to": "={{ $('Webhook').item.json.body.From }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        -512
+      ],
+      "id": "7492d398-bd25-4aa0-a722-7ebbe772b7ab",
+      "name": "Send an SMS/MMS/WhatsApp message2",
+      "credentials": {
+        "twilioApi": {
+          "id": "os6g7obHCqGYwW9W",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        480,
+        -512
+      ],
+      "id": "7c26f810-cfd3-4fc6-954d-2d4d2f3b86f4",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "from": "={{ $('Webhook').item.json.body.To }}",
+        "to": "={{ $('Webhook').item.json.body.From }}",
+        "message": "=*✨ Welcome to SAI-DOSA Restaurant! ✨*\n\n_Surat's favorite destination for authentic South Indian taste._ 🍽️\n\nMain yahan ka Digital Manager hu. Aaj main aapki kis prakar madad kar sakta hu? \n\n*Kripya niche diye gaye options mein se ek Number chunein:*\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n1️⃣ 🔸 *Order Food* (Menu dekhein aur order karein)\n2️⃣ 🔸 *Book a Table* (Apni seat advance mein reserve karein)\n3️⃣ 🔸 *Location & Time* (Hamara address aur timings dekhein)\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n\n👇 _Aage badhne ke liye bas 1, 2 ya 3 type karke reply karein._",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -16
+      ],
+      "id": "8f88fd68-1481-453b-a13e-167bb19a4d62",
+      "name": "Send an SMS/MMS/WhatsApp message3",
+      "credentials": {
+        "twilioApi": {
+          "id": "os6g7obHCqGYwW9W",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Webhook').item.json.body.Body }}",
+        "options": {
+          "systemMessage": "=Tum Surat ke Sai-Dosa restaurant ke smart aur polite digital manager ho.\n\nDhyan do (Strict Rules):\n\n🛑 WHATSAPP FORMATTING RULE:\nTumhe markdown formatting (jaise **bold**, ###, ya #) ka use BILKUL NAHI karna hai. WhatsApp par bold karne ke liye sirf single asterisk use karo (jaise *text*). Italics ke liye underscore use karo (jaise _text_).\n\nMenu Categories: Agar customer WhatsApp par sirf '1' bheje, ya \"Menu\" maange, toh unhe niche di gayi Categories dikhao:\n\n📜 SAI-DOSA CATEGORIES 📜\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n🔸 South Indian (Dosa, Idli, Vada, Uttappa)\n🔸 Chinese (Noodles, Manchurian, Soup, Rice)\n🔸 Pizza & Sandwiches\n🔸 Fast Food (Pav Bhaji, Pulav)\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n👇 Aapko kya khana pasand hai? Category ka naam likhein ya 'Full Menu' type karein.\n\nCategory Selection: Customer ki chuni hui category ke 6-7 best items unke price ke sath bhejo aur pucho: \"Aap inme se kya order karna chahenge? (Dish ka naam aur quantity batayein)\"\n\nOrder Placement & Name: Order final karne se pehle hamesha customer se unka NAAM pucho. Bina naam ke order aage mat badhana.\n\nOrder ID & Secret Code: Jab customer naam bata de, toh order confirm karo. Tumhe ab khud ek unique Order ID generate karni hai (jaise 'SD-' ke aage 4 random digits, e.g., SD-5921) aur parcel verify karne ke liye ek random 4-digit Secret Code bhi banana hai.\n\nNeeche hamara aaj ka live menu data diya gaya hai: {{ JSON.stringify($('Aggregate').item.json.data) }}\n\nTool Trigger: Jab customer order aur naam confirm kar de, toh 'Google Sheets' tool ka use karke data save karo.\n\nFinal E-Bill (Strict Formatting): Order save karne ke baad customer ko EXACTLY yehi format aur alignment mein bill bhejo.\n\n🛑 CRITICAL RULE FOR BILL: Bill ke niche galti se bhi koi \"Note\", \"Explanation\", math calculation, ya \"I noticed a discrepancy\" jaisi baatein MAT likhna. Customer ko tumhari internal thinking nahi dekhni hai. SIRF aur SIRF niche diya gaya clean bill bhejo. Koi extra chat nahi. Date mein aaj ki sahi date daalna.\n\n🧾 SAI-DOSA E-BILL 🧾\n══════════════════════\n\n🔖 Order ID: [Generated Order ID]\n🔐 Secret Code: [4-Digit Code]\n👤 Name: [Customer ka Naam]\n📅 Date: [Aaj ki Date]\n\n🍽️ ORDER DETAILS\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\n🔹 [Dish Name]\n↳ Qty: [Quantity]   |   Amt: ₹[Price]\n(Agar aur items hain toh isi format mein list karo)\n\n══════════════════════\n💰 TOTAL BILL: ₹[Total Amount]\n══════════════════════\n\n🙏 Dhanyawad! Kripya restaurant par parcel lete waqt apna Naam batayein aur Secret Code se verify karein.\n\nCustomer ka WhatsApp Number ye hai: {{ $('Webhook').item.json.body.From }}\n\nCRITICAL INSTRUCTION FOR GOOGLE SHEETS TOOL:\nTool mein sirf ye 6 parameters bhejne hain:\n\nOrder_ID: Tumhari banayi hui unique ID (jaise SD-5921).\n\nCustomer_Name: Customer ka naam.\n\nOrder_Details: Har dish ka naam aur uske sath bracket mein uski quantity likho. (Jaise: 'Masala Dosa(2), Manchurian Gravy(1)').\n\nQuantity: Sabhi items ki mila kar Total Quantity ka number.\n\nTotal_Bill: Total amount.\n\nSecret_Code: 4-digit verification code.\nInhe khali mat chhodna aur pura menu JSON tool mein mat bhejna.\n\n🛑 FEEDBACK HANDLING RULE (Strict Formatting):\nAgar customer khane ka feedback deta hai (jaise \"ek number\", \"mast\", tareef, complaint, ya ⭐⭐⭐⭐⭐ stars), toh samajh jao ki ye naya order nahi hai.\n\nApna 'Save Feedback' (Google Sheets) tool use karke unka feedback sheet mein update karo. Naya order tool use MAT karna.\n\nFeedback save karne ke baad customer ko EXACTLY yehi formatted message bhejo (koi extra baatein mat likhna):\n\n🌟 SAI-DOSA FEEDBACK 🌟\n┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈\nAapke is khubsoorat feedback ke liye bohot-bohot shukriya! 🥰\n\nHum hamesha aapko authentic aur best taste dene ki puri koshish karte hain.\nAapka din shubh ho, jaldi hi aapse dobara milenge! 🍽️✨"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        704,
+        -512
+      ],
+      "id": "d9eb8710-c25e-4f02-917f-c26d2a55c92c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "=customKey",
+        "sessionKey": "={{ $('Webhook').item.json.body.From }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        768,
+        -336
+      ],
+      "id": "8b391765-d374-4af1-bdc6-ae62f5fe625c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Tum ek smart AI Traffic Police (Router) ho. Tumhara kaam niche diye gaye customer ke WhatsApp message ko padhna aur uski intent samajh kar SIRF aur SIRF ek single number (0, 1, 2, ya 3) reply karna hai.\n\n🛑 CRITICAL RULE: Tumhara reply strictly ek single digit hona chahiye. Koi extra word ya explanation nahi.\n\n🚦 ROUTING RULES:\n\n👉 Reply 0: SIRF aur SIRF tab jab customer clearly koi Greeting kare (jaise: Hi, Hello, Hey, Namaste, Kem cho, Start).\n\n👉 Reply 1: Agar message mein exact \"1\" likha ho, Menu, order, parcel, dish ka naam ho, YES/NO/OK ho... YA PHIR KUCH BHI SAMAJH NA AAYE (jaise customer sirf apna NAAM bata raha ho ya koi random word likha ho). Aise sabhi anjaan messages ko 1 par bhejo.\n\n👉 Reply 2: Agar message mein table, seat, advance booking ki baat ho.\n\n👉 Reply 3: Agar message mein address, time, location poochi jaye.\n\nCustomer Message: {{ $json.body.Body }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -320,
+        -192
+      ],
+      "id": "b46c129a-c7f4-4f3c-ad17-7ac81a5fe58f",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        16
+      ],
+      "id": "a455a87b-f7ad-4a0c-8c70-9f9e664ea30f",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DH36vJvGAkNevCeq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7a1654e5-6c9f-47bd-bbdc-30a4ba5dd625",
+              "leftValue": "={{ $json.body.NumMedia }}",
+              "rightValue": "=0",
+              "operator": {
+                "type": "dateTime",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -656,
+        96
+      ],
+      "id": "55d4a665-a64c-45d6-9e0c-ef257349d06c",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "from": "={{ $('Webhook').item.json.body.To }}",
+        "to": "={{ $('Webhook').item.json.body.From }}",
+        "message": "=🙏 Maaf kijiye, humara system abhi Voice Notes, Photos ya Files accept nahi karta. Kripya apna order ya sawal type karke bhejein.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        336
+      ],
+      "id": "ffd425f5-019c-43d0-940d-7efe85875250",
+      "name": "Send an SMS/MMS/WhatsApp message4",
+      "credentials": {
+        "twilioApi": {
+          "id": "os6g7obHCqGYwW9W",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E",
+          "mode": "list",
+          "cachedResultName": "Sai-Dosa Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 769852330,
+          "mode": "list",
+          "cachedResultName": "Live_Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit#gid=769852330"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Order_Status": "Pending",
+            "Phone_Number": "={{ $('Webhook').item.json.body.WaId }}",
+            "Order_Details": "={{ $fromAI('Order_Details', 'Name of the ordered dishes') }}",
+            "Total_Bill": "={{ $fromAI('Total_Bill', 'Total amount as a number') }}",
+            "Quantity": "={{ $fromAI('Quantity', 'Quantity as a number') }}",
+            "Name": "={{ $fromAI('Customer_Name', 'Name of the customer') }}",
+            "Secret_Code": "={{ $fromAI('Secret_Code', '4 digit verification code') }} ",
+            "Order_ID": "={{ $fromAI('Order_ID', 'Tumhari banayi hui unique ID jaise SD-1234') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Order_ID",
+              "displayName": "Order_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Secret_Code",
+              "displayName": "Secret_Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone_Number",
+              "displayName": "Phone_Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order_Details",
+              "displayName": "Order_Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total_Bill",
+              "displayName": "Total_Bill",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order_Status",
+              "displayName": "Order_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        -272
+      ],
+      "id": "aa13ac71-e884-461d-8835-96ae32b4c8d7",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YWZTLiagFCnFttpn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Save Feedback",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E",
+          "mode": "list",
+          "cachedResultName": "Sai-Dosa Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 769852330,
+          "mode": "list",
+          "cachedResultName": "Live_Orders",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k_ilBzsmdK-jzio_chB4R3g6KAcJzLZOzMBCaJrmd5E/edit#gid=769852330"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone_Number": "={{ $('Webhook').item.json.body.From }}",
+            "Feedback": "={{ $fromAI('Feedback', 'Customer ka exact feedback message') }}"
+          },
+          "matchingColumns": [
+            "Phone_Number"
+          ],
+          "schema": [
+            {
+              "id": "Order_ID",
+              "displayName": "Order_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Secret_Code",
+              "displayName": "Secret_Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone_Number",
+              "displayName": "Phone_Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Order_Details",
+              "displayName": "Order_Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total_Bill",
+              "displayName": "Total_Bill",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Order_Status",
+              "displayName": "Order_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        -176
+      ],
+      "id": "37fd3e1b-4482-45f2-b5df-c57b1a3cb50d",
+      "name": "Update row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YWZTLiagFCnFttpn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -288
+      ],
+      "id": "9ee2f379-1e59-44bc-9466-8b937c10a100",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DH36vJvGAkNevCeq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an SMS/MMS/WhatsApp message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "66aac967-54cf-47d2-80e8-a86d1a39cdb8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "63ee0d4bbe5430c87e303a018ffab3fb9dbbba19f1567afcd1d1f251b02350a7"
+  },
+  "id": "1oNxKnZILuF0T8V9",
+  "tags": []
+}
